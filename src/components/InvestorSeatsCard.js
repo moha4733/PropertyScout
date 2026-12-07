@@ -13,12 +13,13 @@ function hentStatus(ledige) {
   return { tekst: 'Åben for investorer', kant: '#BFD8C7', farve: FARVER.groen };
 }
 
-// Beregner prisen pr. plads, hvis beløbet deles ligeligt. Giver null, hvis tallene mangler.
+// Beregner prisen pr. plads, hvis beløbet deles ligeligt, afrundet til hele tusinder.
+// Giver null, hvis tallene mangler.
 function beregnPrisPrPlads(beloeb, pladser) {
   if (beloeb == null || !pladser) {
     return null;
   }
-  return Math.round(Number(beloeb) / pladser);
+  return Math.round(Number(beloeb) / pladser / 1000) * 1000;
 }
 
 // Tegner én plads som en lille person: grøn hvis ledig, grå hvis optaget.
