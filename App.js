@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 import AppNavigator from './src/navigation/AppNavigator';
 import { supabase } from './src/services/supabase';
 
@@ -30,15 +31,17 @@ export default function App() {
   }, []);
 
   return (
-    <View style={styles.container}>
-      <AppNavigator />
+    <SafeAreaProvider>
+      <View style={styles.container}>
+        <AppNavigator />
 
-      <View style={styles.statusContainer}>
-        <Text style={styles.statusText}>{connectionStatus}</Text>
+        <View style={styles.statusContainer}>
+          <Text style={styles.statusText}>{connectionStatus}</Text>
+        </View>
+
+        <StatusBar style="auto" />
       </View>
-
-      <StatusBar style="auto" />
-    </View>
+    </SafeAreaProvider>
   );
 }
 
