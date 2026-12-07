@@ -6,6 +6,8 @@ PropertyScout er en mobilapplikation, der skal gøre det nemmere for potentielle
 
 Kollegaens Expo 58-template er indarbejdet. Teamet implementerer selv PropertyScouts funktioner; den eksisterende app viser kun standardskærmen.
 
+Interesseformularen bruger Supabase Edge Function `submit-interest` til at gemme henvendelser og sende danske kvitteringer via Resend. Se [deploy- og testvejledningen](docs/resend.md). Mail- og service-role-nøgler opbevares kun som Supabase secrets.
+
 ## Dependencies og opstart
 
 Projektet bruger Expo 58, React Native, Supabase, react-native-maps, AsyncStorage og URL-polyfill. Versionerne er fastlagt i `package-lock.json`.
