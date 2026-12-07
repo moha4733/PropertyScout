@@ -129,7 +129,7 @@ export default function WelcomeScreen({ navigation }) {
                 ) : error ? (
                   <View><Text style={styles.propertyName}>Boligprojekter</Text><Text style={styles.stateText}>Forhåndsvisningen kunne ikke hentes lige nu.</Text><Pressable onPress={loadProperty}><Text style={styles.retry}>Prøv igen</Text></Pressable></View>
                 ) : property ? (
-                  <><Text numberOfLines={1} style={styles.propertyName}>{property.navn || 'Udvalgt boligprojekt'}</Text><Text numberOfLines={1} style={styles.propertyAddress}>{property.adresse || 'Se projektets beliggenhed på kortet'}</Text><View style={styles.metrics}><View><Text style={styles.metricLabel}>INVESTERING FRA</Text><Text style={styles.metricValue}>{formatDkk(property.investeringsbeloeb_dkk)}</Text></View><View style={styles.metricDivider} /><View><Text style={styles.metricLabel}>FORVENTET AFKAST</Text><Text style={styles.metricValue}>{range}</Text></View></View></>
+                  <><Text numberOfLines={1} style={styles.propertyName}>{property.navn || 'Udvalgt boligprojekt'}</Text><Text numberOfLines={1} style={styles.propertyAddress}>{property.adresse || 'Se projektets beliggenhed på kortet'}</Text><View style={styles.metrics}><View><Text style={styles.metricLabel}>PROJEKTETS VÆRDI</Text><Text style={styles.metricValue}>{formatDkk(property.investeringsbeloeb_dkk)}</Text></View><View style={styles.metricDivider} /><View><Text style={styles.metricLabel}>FORVENTET AFKAST</Text><Text style={styles.metricValue}>{range}</Text></View></View></>
                 ) : (
                   <><Text style={styles.propertyName}>Dit næste boligprojekt</Text><Text style={styles.stateText}>Udforsk udvalgte projekter på kortet.</Text></>
                 )}
