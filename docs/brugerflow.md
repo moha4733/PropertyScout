@@ -13,8 +13,8 @@ Den eksisterende model ligger i `Procesflow for ejendomsinvestering med JM.png`.
 5. Brugeren vælger “Vis interesse” i bjælken i bunden og indtaster navn, e-mail og eventuelt telefonnummer.
 6. Appen sender henvendelsen, viser en bekræftelse ved succes, og investoren får en kvittering på mail.
 7. JM behandler interessen uden for appen.
-8. Ved accept opdaterer JM optagede pladser manuelt i databasen.
-9. Appen viser det nye antal, næste gang ejendommen hentes.
+
+Opdatering af optagede pladser, når JM har godkendt en investor, er fremtidig udvikling (se [krav.md](krav.md#fremtidig-udvikling)).
 
 ## Fejl og alternative forløb
 

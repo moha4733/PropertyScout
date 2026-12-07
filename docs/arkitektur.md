@@ -96,9 +96,9 @@ Velkomstskærmen kan også åbne et udvalgt projekt direkte på detaljesiden. De
 4. Funktionen finder ejendommens første efter-foto (`type = 'foto'`, `fase = 'efter'`) og sender en kvittering til investoren via Resend. Mangler der et efter-foto, sendes kvitteringen uden billede.
 5. `investor_mailstatus` sættes til `sendt` eller `fejlet`. Interessen bliver gemt, selvom mailen fejler.
 
-### Opdatering af pladser
+### Investorpladser
 
-JM godkender investorer uden for appen og retter `optagede_pladser` direkte i databasen. Appen viser det nye tal, næste gang ejendommen hentes. En interesse ændrer ikke antallet af pladser.
+Appen viser `samlede_pladser` og `optagede_pladser` fra databasen og beregner de ledige pladser. En interesse ændrer ikke antallet af pladser. At JM opdaterer pladserne, når en investor er godkendt, er fremtidig udvikling (se [krav.md](krav.md#fremtidig-udvikling)).
 
 ## Sikkerhed
 
@@ -113,7 +113,7 @@ JM godkender investorer uden for appen og retter `optagede_pladser` direkte i da
 
 - **Navigation:** React Navigation med en native stack. Expo Router bruges ikke.
 - **Login:** Ingen. Alle kan se ejendommene og sende en interesse.
-- **Opdatering af pladser:** Når siden åbnes. Der er ingen realtidsopdatering.
+- **Opdatering af pladser:** Ikke en del af første version. Pladserne vises, som de står i databasen.
 - **Kvittering:** Mail til investoren via Resend. "Sendt" betyder, at Resend har taget imod mailen, ikke at den er læst.
 - **Billeder:** I Supabase Storage med én mappe pr. by. Før- og efter-billeder skelnes med `fase`.
 - **Investeringsbeløb:** Projektets samlede markedsværdi. Udregningen står i `seed_salgsindhold.sql`.

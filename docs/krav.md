@@ -11,7 +11,8 @@ PropertyScout hjælper potentielle ejendomsinvestorer med at finde ejendomsproje
 3. Estimeret årligt afkast i procent, eventuelt et interval som 10–15 %. Det skal fremgå, at afkastet ikke er garanteret.
 4. Antal samlede, optagede og ledige investorpladser. Eksempel: 20 mio. kr., fire pladser og to optagede.
 5. Interesseformular med navn og e-mail, som sender en henvendelse til JM.
-6. JM godkender investorer uden for appen og opdaterer optagede pladser manuelt i databasen. Appen viser de opdaterede tal, når data hentes igen.
+
+Antallet af optagede pladser vises ud fra databasen. Det opdateres ikke, når nogen viser interesse.
 
 ## Afgrænsning
 
@@ -24,13 +25,12 @@ Ingen betaling, automatisk godkendelse eller reservation af investorpladser ved 
 - Ledige pladser beregnes som samlede minus optagede pladser.
 - Formularen kræver navn og gyldig e-mail og viser succes eller fejl.
 - En interessetilkendegivelse ændrer ikke antallet af investorpladser.
-- En manuel ændring i databasen vises ved næste hentning af ejendommen.
 
 ## Afklaringer
 
 ### Besluttet
 
-- **Opdatering af pladser:** Pladserne opdateres, når ejendommen åbnes eller hentes igen. Der er ingen realtidsopdatering.
+- **Opdatering af pladser:** Er ikke en del af første version (se *Fremtidig udvikling*).
 - **Brugerlogin:** Ingen. Alle kan se projekterne og vise interesse.
 - **Kvittering:** Investoren får en kvittering på mail via Resend.
 
@@ -38,3 +38,9 @@ Ingen betaling, automatisk godkendelse eller reservation af investorpladser ved 
 
 - Hvilken adresse eller kanal skal JM modtage henvendelser på? I dag gemmes henvendelsen i databasen, men JM får ingen besked.
 - Skal interessen kunne sendes, når alle pladser er optaget? I dag kan den.
+
+## Fremtidig udvikling
+
+Følgende er ikke en del af første version, men er tænkt som næste skridt:
+
+- **Opdatering af investorpladser:** JM godkender investorer uden for appen og opdaterer antallet af optagede pladser, fx manuelt i databasen eller via en administratorgrænseflade. Appen viser de opdaterede tal, når ejendommen hentes igen.
