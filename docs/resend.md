@@ -1,6 +1,6 @@
 # Resend-kvittering for interesse
 
-Interesseformularen kalder `src/services/interests.js`, som sender indholdet til Supabase Edge Function `submit-interest`. Funktionen validerer input, gemmer i `INTERESSETILKENDEGIVELSE`, henter ejendommens data og vælger først et medie af typen `foto` med `fase='efter'`. Hvis ejendommen ikke har et efter-renoveringsfoto, bruges den eksisterende sorteringsbaserede fotoudvælgelse. Funktionen sender derefter en dansk HTML-kvittering via Resend. Mailen bruger et inline SVG-brandmærke, der matcher det tegnede PropertyScout-logo i appens velkomstskærm. Ejendommens `filsti` skal være en HTTPS URL eller en sti i en offentlig Supabase Storage bucket med navnet `ejendomsmedier`. Hvis ejendommen ikke har et foto, sendes kvitteringen stadig uden ejendomsbilledet.
+Interesseformularen kalder `src/services/interests.js`, som sender indholdet til Supabase Edge Function `submit-interest`. Funktionen validerer input, gemmer i `INTERESSETILKENDEGIVELSE`, henter ejendommens data og vælger kun et medie, hvor `type='foto'` og `fase='efter'`. Hvis ejendommen ikke har et efter-renoveringsfoto, sendes kvitteringen uden ejendomsbilledet. Funktionen sender en dansk HTML-kvittering via Resend. Mailen bruger et inline SVG-brandmærke, der matcher det tegnede PropertyScout-logo i appens velkomstskærm. Ejendommens `filsti` skal være en HTTPS URL eller en sti i en offentlig Supabase Storage bucket med navnet `ejendomsmedier`.
 
 Migrationen `202612070001_interest_protection.sql` tilføjer et unikt request-id og en server-side grænse på fem indsendelser pr. IP pr. time. En Resend-fejl bevarer interessen og sætter `investor_mailstatus` til `fejlet`.
 
@@ -20,7 +20,7 @@ supabase functions deploy submit-interest
 
 ## Test
 
-Kontrollér at tabellerne `EJENDOM`, `EJENDOMSMEDIE` og `INTERESSETILKENDEGIVELSE` findes. Indsend formularen fra appen med en testadresse, du kontrollerer. Bekræft interesse-rækken, `investor_mailstatus='sendt'` og e-mailen i Resend. Hvis ejendommen har et `foto` med `fase='efter'`, skal det vises; ellers bruges det første foto efter den eksisterende sortering. Kontrollér også, at kvitteringen stadig sendes, når ejendommen ikke har et foto. Hvis Resend fejler, skal rækken stadig findes med `investor_mailstatus='fejlet'`.
+Kontrollér at tabellerne `EJENDOM`, `EJENDOMSMEDIE` og `INTERESSETILKENDEGIVELSE` findes. Indsend formularen fra appen med en testadresse, du kontrollerer. Bekræft interesse-rækken, `investor_mailstatus='sendt'` og e-mailen i Resend. Hvis ejendommen har et `foto` med `fase='efter'`, skal kun dette foto vises; fotos fra andre faser må ikke vises. Kontrollér også, at kvitteringen stadig sendes uden ejendomsbilledet, når ejendommen ikke har et efter-foto. Hvis Resend fejler, skal rækken stadig findes med `investor_mailstatus='fejlet'`.
 
 Lokal kørsel:
 

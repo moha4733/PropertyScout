@@ -72,9 +72,7 @@ Deno.serve(async (req) => {
     return json({ error: 'Din henvendelse kunne ikke gemmes. Prøv igen.' }, 500);
   }
 
-  const mediaQuery = () => supabase.from('EJENDOMSMEDIE').select('filsti,alternativ_tekst').eq('ejendom_id', propertyId).eq('type', 'foto').order('sortering', { ascending: true, nullsFirst: false }).limit(1).maybeSingle();
-  const { data: afterMedia } = await mediaQuery().eq('fase', 'efter');
-  const { data: media } = afterMedia ? { data: afterMedia } : await mediaQuery();
+  const { data: media } = await supabase.from('EJENDOMSMEDIE').select('filsti,alternativ_tekst').eq('ejendom_id', propertyId).eq('type', 'foto').eq('fase', 'efter').order('sortering', { ascending: true, nullsFirst: false }).limit(1).maybeSingle();
   let imageUrl = '';
   if (media?.filsti) {
     if (/^https:\/\//i.test(media.filsti)) imageUrl = media.filsti;
