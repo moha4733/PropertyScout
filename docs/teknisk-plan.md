@@ -53,7 +53,6 @@ Afprøv på telefon:
 - afkastet er markeret som estimat, og ledige pladser er korrekte
 - formularen viser fejl ved ugyldigt input og succes ved gyldigt
 - kvitteringsmailen kommer frem
-- en manuel ændring af `optagede_pladser` vises, når siden åbnes igen
 - appen opfører sig ordentligt uden netværk og ved tomme data
 
 SDK-reference: https://docs.expo.dev/versions/v58.0.0/
