@@ -15,11 +15,12 @@ const escapeHtml = (value: string) => value.replace(/[&<>"']/g, (char) => ({
 
 function htmlEmail(data: { name: string; property: string; address: string; amount: string; returnRange: string; imageUrl: string; imageAlt: string }) {
   const { name, property, address, amount, returnRange, imageUrl, imageAlt } = data;
+  const image = imageUrl ? `<img class="property-img" src="${escapeHtml(imageUrl)}" alt="${escapeHtml(imageAlt)}" />` : '';
   return `<!doctype html><html lang="da"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="x-apple-disable-message-reformatting"><title>Tak for din interesse</title>
   <style>body{margin:0;padding:0;background:#f7f5f0;color:#102d42;font-family:Arial,Helvetica,sans-serif}.wrap{width:100%;padding:28px 12px}.card{max-width:620px;margin:0 auto;background:#fff;border:1px solid #e4e0d7;border-radius:12px;overflow:hidden}.inner{padding:30px 34px}.brand{font-size:20px;font-weight:700;letter-spacing:-.4px;color:#102d42;text-decoration:none}.mark{display:inline-block;width:25px;height:23px;margin-right:9px;vertical-align:middle}.title{font-size:30px;line-height:1.2;font-weight:600;margin:24px 0 12px}.copy{font-size:16px;line-height:1.65;color:#40545c}.property-img{display:block;width:100%;height:auto;max-height:340px;object-fit:cover}.details{background:#f7f5f0;border-radius:8px;padding:18px;margin:20px 0}.detail-label{font-size:11px;letter-spacing:1px;color:#527f7b;font-weight:700;margin:0 0 6px}.detail-value{font-size:16px;line-height:1.5;color:#102d42;margin:0 0 16px}.detail-value:last-child{margin-bottom:0}.foot{border-top:1px solid #e4e0d7;background:#fbfaf7;padding:22px 34px;color:#586970;font-size:12px;line-height:1.6}@media(max-width:480px){.wrap{padding:12px 8px}.inner{padding:24px 20px}.foot{padding:20px}.title{font-size:26px}.property-img{max-height:250px}}</style></head>
   <body><div class="wrap"><div class="card"><div class="inner"><div class="brand"><svg class="mark" viewBox="0 0 30 30" aria-hidden="true"><path d="M4 13 15 2l11 11" fill="none" stroke="#527f7b" stroke-width="2"/><path d="M6 12v15h18V12" fill="#f7f5f0" stroke="#102d42" stroke-width="1.7"/><path d="M10 16h3v4h-3zm7 0h3v4h-3zm-7 6h3v5h-3zm7 0h3v5h-3z" fill="#527f7b"/></svg>PropertyScout</div>
   <h1 class="title">Tak for din interesse!</h1><p class="copy">Hej ${escapeHtml(name)},</p><p class="copy">Tak for din interesse i boligprojektet. Vi har modtaget din henvendelse og kontakter dig snarest for at fortælle mere.</p></div>
-  <img class="property-img" src="${escapeHtml(imageUrl)}" alt="${escapeHtml(imageAlt)}" />
+  ${image}
   <div class="inner"><div class="details"><p class="detail-label">BOLIGPROJEKT</p><p class="detail-value"><strong>${escapeHtml(property)}</strong><br>${escapeHtml(address)}</p><p class="detail-label">INVESTERING FRA</p><p class="detail-value">${escapeHtml(amount)}</p><p class="detail-label">FORVENTET AFKAST</p><p class="detail-value">${escapeHtml(returnRange)}</p></div>
   <p class="copy">Din interessetilkendegivelse er uforpligtende og indebærer ikke en investering eller aftale.</p><p class="copy">Vi glæder os til at tale med dig.</p><p class="copy">Venlig hilsen<br><strong>PropertyScout</strong></p></div>
   <div class="foot"><strong>PropertyScout</strong><br>Gode boliger. Klarere overblik.<br>Denne e-mail er en kvittering for din interessetilkendegivelse. Afkast er vejledende og ikke garanteret.</div></div></div></body></html>`;
@@ -71,7 +72,9 @@ Deno.serve(async (req) => {
     return json({ error: 'Din henvendelse kunne ikke gemmes. Prøv igen.' }, 500);
   }
 
-  const { data: media } = await supabase.from('EJENDOMSMEDIE').select('filsti,alternativ_tekst').eq('ejendom_id', propertyId).eq('type', 'foto').order('sortering', { ascending: true, nullsFirst: false }).limit(1).maybeSingle();
+  const mediaQuery = () => supabase.from('EJENDOMSMEDIE').select('filsti,alternativ_tekst').eq('ejendom_id', propertyId).eq('type', 'foto').order('sortering', { ascending: true, nullsFirst: false }).limit(1).maybeSingle();
+  const { data: afterMedia } = await mediaQuery().eq('fase', 'efter');
+  const { data: media } = afterMedia ? { data: afterMedia } : await mediaQuery();
   let imageUrl = '';
   if (media?.filsti) {
     if (/^https:\/\//i.test(media.filsti)) imageUrl = media.filsti;
@@ -80,7 +83,6 @@ Deno.serve(async (req) => {
   let emailSent = false;
   let mailError = '';
   try {
-    if (!imageUrl) throw new Error('Ejendommen mangler et tilgængeligt foto.');
     const formatDkk = (value: number | null) => value == null ? 'Ikke oplyst' : new Intl.NumberFormat('da-DK', { style: 'currency', currency: 'DKK', maximumFractionDigits: 0 }).format(value);
     const pct = [property.afkast_min_pct, property.afkast_max_pct].filter((v) => v != null);
     const returnRange = pct.length === 2 ? `${pct[0]}–${pct[1]} %` : pct.length === 1 ? `${pct[0]} %` : 'Ikke oplyst';
