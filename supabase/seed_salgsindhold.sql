@@ -14,13 +14,13 @@ WHERE navn = 'Boligprojekt Esbjerg';
 
 UPDATE public."EJENDOM" SET
     overskrift = 'Byliv ved åen i hjertet af Aarhus',
-    salgstekst = 'Kompakte byboliger på Åboulevarden med cafeer, butikker og uddannelsessteder lige uden for døren.',
+    salgstekst = 'Byboliger i flere størrelser på Åboulevarden med cafeer, butikker og uddannelsessteder lige uden for døren.',
     fordele = ARRAY[
         'Centralt beliggende ved Aarhus Å',
-        'Små boliger, der er nemme at udleje',
+        'Boliger fra 1 til 4 værelser til både studerende og familier',
         'Stor efterspørgsel fra studerende og unge'
     ],
-    boligtype = 'Ejerlejligheder', antal_boliger = 10, areal_m2 = 55, forventet_faerdig = 2027
+    boligtype = 'Ejerlejligheder', antal_boliger = 10, areal_m2 = 74, forventet_faerdig = 2027
 WHERE navn = 'Boligprojekt Aarhus';
 
 UPDATE public."EJENDOM" SET
@@ -31,15 +31,15 @@ UPDATE public."EJENDOM" SET
         'Attraktiv for studerende og unge par',
         'Renovering, der løfter boligernes standard'
     ],
-    boligtype = 'Ejerlejligheder', antal_boliger = 10, areal_m2 = 60, forventet_faerdig = 2027
+    boligtype = 'Ejerlejligheder', antal_boliger = 10, areal_m2 = 95, forventet_faerdig = 2027
 WHERE navn = 'Boligprojekt Aalborg';
 
 UPDATE public."EJENDOM" SET
-    overskrift = 'Moderne boliger på Islands Brygge',
-    salgstekst = 'Lyse lejligheder tæt på havnebadet, metroen og Amager Fælled – en af Københavns mest efterspurgte bydele.',
+    overskrift = 'Klassisk Amager-karré tæt på strand og metro',
+    salgstekst = 'Lyse 3-værelses lejligheder med altan i en rød murstensejendom i Sundbyøster – tæt på Amagerbrogade, Amager Strand og Filipsparken.',
     fordele = ARRAY[
-        'Eftertragtet beliggenhed tæt på vandet',
-        'Kort vej til metro og indre by',
+        'Kort afstand til Amager Strand og Filipsparken',
+        'Tæt på Amagerbrogade og metroen',
         'Stabil efterspørgsel på boliger i København'
     ],
     boligtype = 'Ejerlejligheder', antal_boliger = 12, areal_m2 = 70, forventet_faerdig = 2028
@@ -57,34 +57,34 @@ UPDATE public."EJENDOM" SET
 WHERE navn = 'Boligprojekt Odense';
 
 UPDATE public."EJENDOM" SET
-    overskrift = 'Havneliv tæt på Roskilde Fjord',
-    salgstekst = 'Nye boliger ved havnen med udsigt mod fjorden og kort afstand til domkirken og stationen.',
+    overskrift = 'Lys familiebolig med privat terrasse',
+    salgstekst = 'Rummelige lejligheder med altan og privat terrasse i en klassisk boligejendom tæt på Roskilde Fjord og havnen.',
     fordele = ARRAY[
-        'Naturskøn beliggenhed ved fjorden',
-        'Kort togtur til København',
-        'Populært område for familier og pendlere'
+        'Privat terrasse og altan',
+        'Grønne omgivelser tæt på fjorden og havnen',
+        'Kort togtur til København'
     ],
-    boligtype = 'Ejerlejligheder', antal_boliger = 9, areal_m2 = 90, forventet_faerdig = 2028
+    boligtype = 'Ejerlejligheder', antal_boliger = 9, areal_m2 = 78, forventet_faerdig = 2028
 WHERE navn = 'Boligprojekt Roskilde';
 
 UPDATE public."EJENDOM" SET
-    overskrift = 'Søernes by med boliger i centrum',
-    salgstekst = 'Rummelige lejligheder midt i Silkeborg, tæt på gågaden, Langsøen og naturen omkring byen.',
+    overskrift = 'Nybyggeri med gavlhuse midt i Silkeborg',
+    salgstekst = 'Nyt byggeri i røde mursten med lejligheder og boliger i to plan, altaner og terrasser – midt i Silkeborg med butikker i stueetagen.',
     fordele = ARRAY[
-        'Centralt i en by med høj livskvalitet',
-        'Rummelige boliger til familier',
-        'Natur og søer lige uden for døren'
+        'Nybyggeri med moderne standard og lave driftsudgifter',
+        'Boliger på ét og to plan med altan eller terrasse',
+        'Centralt i en by med høj livskvalitet tæt på søerne'
     ],
     boligtype = 'Ejerlejligheder', antal_boliger = 7, areal_m2 = 100, forventet_faerdig = 2028
 WHERE navn = 'Boligprojekt Silkeborg';
 
 UPDATE public."EJENDOM" SET
-    overskrift = 'Byboliger ved Vejles gågade',
-    salgstekst = 'Moderniserede lejligheder i Vejles handelsliv med kort vej til fjorden og stationen.',
+    overskrift = 'Moderne lejligheder med overdækket altan',
+    salgstekst = 'Lyse lejligheder i nyere byggeri med store vinduer, overdækket altan og grønne arealer – i vækstbyen Vejle.',
     fordele = ARRAY[
-        'Beliggenhed midt i byens handelsliv',
-        'Vækstby i Trekantområdet',
-        'Kort vej til fjorden og stationen'
+        'Nyere byggeri med lave driftsudgifter',
+        'Grønne omgivelser og overdækket altan',
+        'Vejle er en vækstby i Trekantområdet'
     ],
-    boligtype = 'Ejerlejligheder', antal_boliger = 8, areal_m2 = 65, forventet_faerdig = 2027
+    boligtype = 'Ejerlejligheder', antal_boliger = 8, areal_m2 = 74, forventet_faerdig = 2027
 WHERE navn = 'Boligprojekt Vejle';
