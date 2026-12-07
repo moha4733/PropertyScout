@@ -59,7 +59,7 @@ src/
   screens/              WelcomeScreen, MapScreen, PropertyDetailsScreen, ContactScreen
   components/           PhotoGallery, PropertyIntro, WhyInvestList, KeyFiguresCard,
                         ProcessSteps, InvestorSeatsCard, InterestBar,
-                        PropertyCard, PropertyMarker
+                        PropertyMarker
   services/             supabase.js, properties.js, interests.js
   navigation/           AppNavigator.js
   theme.js
@@ -68,10 +68,8 @@ supabase/
   functions/            submit-interest
   seed_salgsindhold.sql Salgstekster og investeringsbeløb
 media/                  Billeder og plantegninger pr. by (kopi af det, der ligger i Storage)
-docs/                   Krav, brugerflow, ER-diagram, arkitektur, Resend
+docs/                   Krav, brugerflow, ER-diagram, arkitektur, teknisk status, Resend
 ```
-
-`data/properties.js` og `test-supabase.js` stammer fra projektets start og bruges ikke af appen.
 
 ## Navigation
 

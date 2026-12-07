@@ -26,9 +26,15 @@ Ingen betaling, automatisk godkendelse eller reservation af investorpladser ved 
 - En interessetilkendegivelse ændrer ikke antallet af investorpladser.
 - En manuel ændring i databasen vises ved næste hentning af ejendommen.
 
-## Afklaringer før implementering
+## Afklaringer
 
-- Hvilken adresse eller kanal skal JM modtage henvendelser på?
-- Skal interessen kunne sendes, når alle pladser er optaget?
-- Skal pladser opdateres ved åbning/genindlæsning eller også i realtid?
-- Kræves brugerlogin? Det er ikke angivet som et krav.
+### Besluttet
+
+- **Opdatering af pladser:** Pladserne opdateres, når ejendommen åbnes eller hentes igen. Der er ingen realtidsopdatering.
+- **Brugerlogin:** Ingen. Alle kan se projekterne og vise interesse.
+- **Kvittering:** Investoren får en kvittering på mail via Resend.
+
+### Stadig åbent
+
+- Hvilken adresse eller kanal skal JM modtage henvendelser på? I dag gemmes henvendelsen i databasen, men JM får ingen besked.
+- Skal interessen kunne sendes, når alle pladser er optaget? I dag kan den.
