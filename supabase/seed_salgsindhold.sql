@@ -88,3 +88,20 @@ UPDATE public."EJENDOM" SET
     ],
     boligtype = 'Ejerlejligheder', antal_boliger = 8, areal_m2 = 74, forventet_faerdig = 2027
 WHERE navn = 'Boligprojekt Vejle';
+
+-- Investeringsbeløb = projektets samlede markedsværdi (antal boliger × m² × kr./m²).
+-- Kr./m² for ejerlejligheder (dec. 2026): Boligsidens markedsindeks pr. kommune, afrundet.
+-- København: 65.000 kr./m² ud fra faktiske salg i Parmagade 36 (lavere end kommunens snit).
+-- Silkeborg: 32.000 kr./m² (nybyggeri i Midtbyen, ud fra udbudspriser i området).
+UPDATE public."EJENDOM" e SET investeringsbeloeb_dkk = v.beloeb
+FROM (VALUES
+    ('Boligprojekt København', 54600000),  -- 12 × 70 m² × 65.000
+    ('Boligprojekt Aarhus',    38100000),  -- 10 × 74 m² × 51.500
+    ('Boligprojekt Silkeborg', 22400000),  --  7 × 100 m² × 32.000
+    ('Boligprojekt Roskilde',  21800000),  --  9 × 78 m² × 31.000
+    ('Boligprojekt Aalborg',   20400000),  -- 10 × 95 m² × 21.500
+    ('Boligprojekt Odense',    15900000),  --  8 × 75 m² × 26.500
+    ('Boligprojekt Vejle',     11800000),  --  8 × 74 m² × 20.000
+    ('Boligprojekt Esbjerg',    9200000)   --  6 × 85 m² × 18.000
+) AS v(navn, beloeb)
+WHERE e.navn = v.navn;
