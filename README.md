@@ -4,32 +4,44 @@ PropertyScout er en mobilapplikation, der skal gøre det nemmere for potentielle
 
 ## Status
 
-Kollegaens Expo 58-template er indarbejdet. Teamet implementerer selv PropertyScouts funktioner; den eksisterende app viser kun standardskærmen.
+Appen har de funktioner, der er beskrevet i [kravene](docs/krav.md):
 
-Interesseformularen bruger Supabase Edge Function `submit-interest` til at gemme henvendelser og sende danske kvitteringer via Resend. Se [deploy- og testvejledningen](docs/resend.md). Mail- og service-role-nøgler opbevares kun som Supabase secrets.
+- Velkomstskærm med udvalgte projekter
+- Danmarkskort med en pin pr. ejendomsprojekt
+- Detaljeside med før/efter-billeder, plantegninger, salgstekst, nøgletal, estimeret afkast og investorpladser
+- Interesseformular, der gemmer henvendelsen og sender en dansk kvittering til investoren via Resend
 
-## Dependencies og opstart
+Data, billeder og adgangsregler ligger i Supabase. Ejendommene, tallene og teksterne er fiktive og udgør ikke et reelt investeringstilbud.
 
-Projektet bruger Expo 58, React Native, Supabase, react-native-maps, AsyncStorage og URL-polyfill. Versionerne er fastlagt i `package-lock.json`.
+Mangler stadig: besked til JM, når der kommer en ny interesse. Se [arkitekturen](docs/arkitektur.md#stadig-åbent).
+
+## Opstart
+
+Projektet bruger Expo 58, React Native, React Navigation, Supabase og react-native-maps. Versionerne er fastlagt i `package-lock.json`.
+
+1. Kopiér `.env.example` til `.env` og udfyld Supabase-projektets URL og offentlige nøgle.
+2. Installér og start:
 
 ```bash
 npm ci
+```
+
+```bash
 npm start
 ```
 
-Supabase-klienten og databasen er endnu ikke implementeret. `.env.example` indeholder felter til den senere opsætning. Appen er beregnet til iOS og Android; web er ikke verificeret.
+3. Scan QR-koden med Expo Go på telefonen.
 
-Dependencies er installeret, og Expos versionskontrol er bestået. Opstart på telefon er endnu ikke afprøvet.
+Appen er beregnet til iOS og Android; web er ikke verificeret. Edge-funktionen og mailopsætningen er beskrevet i [Resend-vejledningen](docs/resend.md). Mail- og service-role-nøgler opbevares kun som Supabase secrets og må aldrig i appen eller i git.
 
 ## Dokumentation
 
 - [Krav og projektbeskrivelse](docs/krav.md)
 - [Brugerflow](docs/brugerflow.md)
+- [Arkitektur](docs/arkitektur.md)
 - [ER-diagram](docs/er-diagram.md)
-- [Teknisk plan og dependencies](docs/teknisk-plan.md)
-- [Forslag til arkitektur](docs/arkitektur.md)
-
-Datamodel og arkitektur er forslag til teamets gennemgang før kodestart.
+- [Teknisk status og dependencies](docs/teknisk-plan.md)
+- [Resend-kvittering og deploy af Edge-funktionen](docs/resend.md)
 
 ## Licens
 
