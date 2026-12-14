@@ -34,13 +34,13 @@ Jeg bruger funktionen `getProperties()` til at hente ejendomme fra databasen. Me
 
 ### 3. Hentning af ejendomsdetaljer
 
-![Ejendomsdetaljer](screenshots/03-hent-ejendomsdetaljer.webp)
+![Ejendomsdetaljer](screenshots/03-hent-ejendomsdetaljer.png)
 
 Når brugeren vælger en ejendom, bruger jeg dens ID til at hente oplysninger om det valgte projekt. Med `eq()` filtrerer jeg efter ID'et, så den rigtige ejendom vises.
 
 ### 4. Hentning af ejendomsmedier
 
-![Ejendomsmedier](screenshots/04-hent-ejendomsmedier.webp)
+![Ejendomsmedier](screenshots/04-hent-ejendomsmedier.png)
 
 Her henter jeg billeder og plantegninger til den valgte ejendom. Jeg bruger `Promise.all()` til at hente mediernes URL'er asynkront. Medier uden en URL filtreres fra.
 
@@ -52,19 +52,19 @@ Jeg bruger `TextInput` til at oprette felter til navn, e-mail og telefonnummer. 
 
 ### 6. Håndtering af formularen
 
-![Formularhåndtering](screenshots/06-formular-haandtering.webp)
+![Formularhåndtering](screenshots/06-formular-haandtering.png)
 
 Jeg bruger `useState` til at håndtere formularens tilstand. Når brugeren trykker på send-knappen, kaldes `onSubmit()`. Med `try`, `catch` og `finally` håndterer jeg succes, fejl og loading.
 
 ### 7. Afsendelse af interesse
 
-![Afsendelse af interesse](screenshots/07-afsendelse-af-interesse.webp)
+![Afsendelse af interesse](screenshots/07-afsendelse-af-interesse.png)
 
 Her sender jeg formularens oplysninger til en Supabase Edge Function. Jeg genererer også et request-ID, som bruges til at beskytte mod dobbeltindsendelser med samme ID.
 
 ### 8. Backend-validering
 
-![Backend-validering](screenshots/08-backend-validering.webp)
+![Backend-validering](screenshots/08-backend-validering.png)
 
 Jeg validerer oplysningerne på serveren, inden de gemmes i databasen. Her kontrollerer jeg navn, e-mail, telefonnummer og ID'er. Ved ugyldige oplysninger returneres HTTP-statuskode 400.
 
@@ -78,19 +78,19 @@ Jeg bruger rate limiting til at begrænse spam gennem interesseformularen. IP-ad
 
 ![Gem interesse](screenshots/10-gem-interesse.png)
 
-Her gemmer jeg brugerens kontaktoplysninger i tabellen `INTERESSETILKENDEGIVELSE`. Henvendelsen kobles til den valgte ejendom gennem dens ID. Et unikt request-ID beskytter mod gentagen lagring af samme indsendelse.
+Her gemmer jeg brugerens kontaktoplysninger i tabellen `INTERESSETILKENDEGIVELSE`. Henvendelsen kobles til den valgte ejendom gennem dens ID. Et unikt request-ID beskytter mod gentagen lagring med samme ID.
 
 ### 11. Resend-mailintegration
 
 ![Resend-mailintegration](screenshots/11-resend-mail.png)
 
-Jeg bruger Resends API til at sende en automatisk bekræftelsesmail til investoren. Mailen indeholder oplysninger om ejendommen. Hvis mailen fejler, er interessen stadig gemt i databasen.
+Jeg bruger Resends API til at sende en automatisk bekræftelsesmail til investoren. Mailen indeholder oplysninger om ejendommen. Mailstatus opdateres i databasen. Hvis mailen fejler, er interessen stadig gemt.
 
 ### 12. Row Level Security
 
 ![Row Level Security](screenshots/12-row-level-security.png)
 
-Her aktiverer jeg Row Level Security på de tre centrale tabeller. RLS bruges sammen med adgangspolitikker til at styre adgangen til data og beskytte investorernes kontaktoplysninger.
+Her aktiverer jeg Row Level Security (RLS) på de tre centrale tabeller. RLS bruges sammen med adgangspolitikker til at styre adgangen til data og beskytte investorernes kontaktoplysninger.
 
 ### 13. Spambeskyttelse i databasen
 
@@ -102,7 +102,7 @@ Jeg bruger en SQL-funktion til at begrænse antallet af henvendelser til fem ind
 
 Jeg har testet appen på min telefon gennem Expo Go. Jeg har testet hentning af ejendomme, visning af billeder, indsendelse af interesseformularen og modtagelse af en bekræftelsesmail.
 
-Mailen er testet med en testadresse, da afsendelse til andre modtagere kræver domæneverificering hos Resend.
+Mailen er testet med en testadresse, da afsendelse til vilkårlige modtagere kræver domæneverificering hos Resend.
 
 ## Fremtidig udvikling
 
