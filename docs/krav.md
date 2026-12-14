@@ -2,7 +2,7 @@
 
 ## Formål og målgruppe
 
-PropertyScout hjælper potentielle ejendomsinvestorer med at finde ejendomsprojekter i Danmark og sende en interessetilkendegivelse til JM. Appen er inspireret af Fairhomes og er et eksamensprojekt på 4. semester.
+PropertyScout hjælper potentielle ejendomsinvestorer med at finde ejendomsprojekter i Danmark og sende en interessetilkendegivelse til JM. Appen er udviklet som eksamensprojekt på 4. semester.
 
 ## Funktioner i første version
 
